@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -202,7 +202,15 @@
 
     <div class="rule"></div>
 
-    <a href="https://poestories.com/read/goldbug" rel="nofollow"><img src="https://img.geocaching.com:443/9dc172b0-2901-4b7a-a966-d84812dbc11f.jpg" style="height:auto; width:100%" /> </a>
+    <a id="story-link"
+       href="https://poestories.com/read/goldbug"
+       rel="nofollow"
+       target="_blank">
+      <img
+        src="https://img.geocaching.com:443/9dc172b0-2901-4b7a-a966-d84812dbc11f.jpg"
+        style="height:auto; width:100%"
+        alt="Read The Gold Bug by Edgar Allan Poe">
+    </a>
 
     <div class="rule"></div>
 
@@ -269,6 +277,16 @@
     const checker = document.getElementById("checker");
     const closing = document.getElementById("closing");
     const buttons = document.querySelectorAll(".languages button");
+    const storyLink = document.getElementById("story-link");
+
+    // English original and Romanian translation PDF viewer
+    const storyUrls = {
+      en: "https://poestories.com/read/goldbug",
+      ro: "https://pdfcoffee.com/pdfviewer/web/viewer.html?file=https%3A%2F%2Fpdfcoffee.com%2Fdownload%2Fedgar-alan-poe-carabuul-de-aur-pdf-pdf-free.html%3Freader%3D1",
+      hu: "https://poestories.com/read/goldbug",
+      de: "https://poestories.com/read/goldbug",
+      fr: "https://poestories.com/read/goldbug"
+    };
 
     const checkerUrl =
       "https://geocheck.org/inputchkcoord.php?gid=6437151ae9728df-9e97-408d-a4c3-fee43f796963";
@@ -284,6 +302,9 @@
         '<p class="lead"><strong>' + t.lead + '</strong></p>' +
         '<p class="center">' + t.p1 + '</p>' +
         '<p class="center">' + t.p2 + '</p>';
+
+      // Change story destination according to selected language
+      storyLink.href = storyUrls[lang] || storyUrls.en;
 
       checker.innerHTML =
         '<p>' + t.check1 + '</p>' +
@@ -344,3 +365,4 @@
 
 </body>
 </html>
+```
